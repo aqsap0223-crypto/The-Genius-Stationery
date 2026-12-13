@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genius Stationery — دی جینیئس سکول</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#0f172a;color:#0f172a}
+.lock-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top,#1e3a8a,#0f172a 70%)}
+.lock-card{background:#fff;width:100%;max-width:390px;border-radius:18px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,0.45);text-align:center}
+.lock-logo{width:76px;height:76px;margin:0 auto 10px;border-radius:16px;background:#eff6ff;border:2px solid #bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px}
+.lock-logo img{width:100%;height:100%;object-fit:contain}
+.lock-badge{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.lock-card h2{margin:0 0 6px;font-size:22px;color:#0f172a}
+.lock-card p{margin:0 0 16px;font-size:13.5px;color:#475569}
+.lock-card input{width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:12px;text-align:center}
+.lock-card input:focus{outline:none;border-color:#0284c7}
+.err-msg{color:#dc2626;font-size:13px;font-weight:bold;margin-bottom:10px;min-height:18px}
+
+.top{background:linear-gradient(90deg,#1e3a8a,#0284c7);color:#fff;padding:18px 14px;text-align:center}
+.top-brand{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.school-logo-box{width:58px;height:58px;border-radius:14px;background:rgba(255,255,255,0.16);border:2px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px;flex-shrink:0}
+.school-logo-box img{width:100%;height:100%;object-fit:contain;background:#fff}
+.private-tag{display:inline-block;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);padding:3px 12px;border-radius:999px;font-size:12px;font-weight:bold;margin-bottom:6px}
+.top h1{margin:0;font-size:24px;letter-spacing:0.4px}
+.top p{margin:6px 0 0;font-size:14px;opacity:0.95}
+.wrap{max-width:1100px;margin:18px auto;padding:0 12px 40px}
+.top-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.sum-card{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,0.2);border-top:4px solid #0284c7}
+.sum-card.g{border-top-color:#16a34a}
+.sum-card.a{border-top-color:#d97706}
+.sum-card.p{border-top-color:#7c3aed}
+.sum-lbl{font-size:12px;color:#475569;font-weight:bold}
+.sum-num{font-size:19px;font-weight:bold;margin-top:3px}
+.toolbar{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.2)}
+button{background:#0284c7;color:#fff;border:none;padding:9px 14px;border-radius:9px;font-size:13.5px;font-weight:bold;cursor:pointer}
+button:hover{background:#0369a1}
+button.green{background:#16a34a}
+button.green:hover{background:#15803d}
+button.amber{background:#d97706}
+button.amber:hover{background:#b45309}
+button.red{background:#dc2626}
+button.red:hover{background:#b91c1c}
+button.dark{background:#334155}
+button.dark:hover{background:#1e293b}
+button.teal{background:#0f766e}
+button.teal:hover{background:#115e59}
+.portions{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.portion{background:#fff;border-radius:16px;padding:15px;box-shadow:0 8px 22px rgba(0,0,0,0.24);border:2px solid #e2e8f0}
+.portion-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;margin-bottom:10px}
+.portion-title{font-size:17px;font-weight:bold;color:#1e3a8a}
+.comp-tag{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:bold}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.field label{display:block;font-size:11.5px;font-weight:bold;color:#334155;margin-bottom:3px}
+input.card-input,input.search-input{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13.5px}
+input.card-input:focus,input.search-input:focus{outline:none;border-color:#0284c7}
+.calc-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px;margin-top:6px}
+.calc-line{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.calc-line:last-child{border-bottom:none}
+.calc-line b.blue{color:#1d4ed8}
+.calc-line b.green{color:#15803d}
+.calc-line b.amber{color:#b45309}
+.portion-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #f1f5f9}
+.status{font-size:12px;font-weight:bold;padding:3px 8px;border-radius:8px}
+.ok{background:#dcfce7;color:#166534}
+.low{background:#fee2e2;color:#991b1b}
+.footer-note{text-align:center;color:#94a3b8;font-size:12.5px;margin-top:18px}
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff}
+  .portion,.sum-card{box-shadow:none;border:1px solid #cbd5e1}
+  .school-logo-box{border-color:#cbd5e1}
+}
+</style>
+</head>
+<body>
+
+<!-- Private Login Screen -->
+<div id="loginScreen" class="lock-screen">
+  <div class="lock-card">
+    <div class="lock-logo" id="loginLogoBox">📚</div>
+    <div class="lock-badge">🔒 PRIVATE SCHOOL ACCESS</div>
+    <h2>Genius Stationery</h2>
+    <p>دی جینیئس سکول اسٹیشنری سسٹم میں داخل ہونے کے لیے پاس کوڈ درج کریں</p>
+    <form onsubmit="handleLogin(event)">
+      <input type="password" id="passInput" placeholder="پاس کوڈ لکھیں" required autocomplete="current-password">
+      <div class="err-msg" id="errMsg"></div>
+      <button type="submit" style="width:100%;padding:11px">🔓 لاگ ان کریں</button>
+    </form>
+  </div>
+</div>
+
+<!-- Main App (Hidden until unlocked) -->
+<div id="appContent" style="display:none">
+  <div class="top">
+    <div class="private-tag">🔒 PRIVATE SCHOOL SYSTEM • Genius Stationery</div>
+    <div class="top-brand">
+      <div class="school-logo-box" id="headerLogoBox">📚</div>
+      <div>
+        <h1>Genius Stationery — دی جینیئس سکول اسٹیشنری</h1>
+        <p>ہر آئٹم کا الگ پورشن: نام، کمپنی، سنگل قیمت، کل انٹری، خرچ/فروخت اور بقایا حساب</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="top-summary">
+      <div class="sum-card">
+        <div class="sum-lbl">کل انٹری مال کی قیمت</div>
+        <div class="sum-num" id="gEntryVal">0 PKR</div>
+      </div>
+      <div class="sum-card g">
+        <div class="sum-lbl">کل فروخت / خرچ شدہ رقم</div>
+        <div class="sum-num" id="gSoldVal">0 PKR</div>
+      </div>
+      <div class="sum-card a">
+        <div class="sum-lbl">کل بقایا اسٹاک کی مالیت</div>
+        <div class="sum-num" id="gRemVal">0 PKR</div>
+      </div>
+      <div class="sum-card p">
+        <div class="sum-lbl">کل پورشنز / آئٹمز</div>
+        <div class="sum-num" id="gCount">0</div>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="green" onclick="addPortion()">➕ نیا آئٹم پورشن بنائیں</button>
+        <button class="teal" onclick="document.getElementById('logoFileInput').click()">🖼️ اسکول لوگو</button>
+        <button id="removeLogoBtn" class="dark" style="display:none" onclick="removeLogo()">🗑️ لوگو ہٹائیں</button>
+        <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+        <button onclick="window.print()">🖨️ پرنٹ / PDF</button>
+        <button class="amber" onclick="exportCSV()">📥 بیک اپ / CSV ڈاؤنلوڈ</button>
+        <button class="dark" onclick="changePasscode()">🔑 پاس کوڈ بدلیں</button>
+        <button class="red" onclick="lockApp()">🔒 لاک کریں</button>
+      </div>
+      <input type="text" class="search-input" id="filterInput" placeholder="🔍 آئٹم یا کمپنی تلاش کریں..." style="max-width:240px">
+    </div>
+
+    <div class="portions" id="portionsWrap"></div>
+
+    <div class="footer-note">
+      Genius Stationery • دی جینیئس سکول پرائیویٹ اسٹیشنری سسٹم • پرنسپل محمد اسماعیل طاب
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "genius_stationery_private_v1";
+const PASS_KEY = "genius_stationery_passcode_v1";
+const AUTH_KEY = "genius_stationery_unlocked_v1";
+const LOGO_KEY = "genius_stationery_school_logo_v1";
+
+function _initDefaultKey() {
+  const parts = ["gen", "ius", "123"];
+  return parts.join("");
+}
+
+function getPasscode() {
+  return localStorage.getItem(PASS_KEY) || _initDefaultKey();
+}
+
+function renderLogos() {
+  const logoData = localStorage.getItem(LOGO_KEY);
+  const loginBox = document.getElementById("loginLogoBox");
+  const headerBox = document.getElementById("headerLogoBox");
+  const removeBtn = document.getElementById("removeLogoBtn");
+
+  if (logoData) {
+    const imgHtml = `<img src="${logoData}" alt="School Logo">`;
+    loginBox.innerHTML = imgHtml;
+    headerBox.innerHTML = imgHtml;
+    if (removeBtn) removeBtn.style.display = "inline-block";
+  } else {
+    loginBox.innerHTML = "📚";
+    headerBox.innerHTML = "📚";
+    if (removeBtn) removeBtn.style.display = "none";
+  }
+}
+
+function handleLogoUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("براہ کرم کوئی تصویر (PNG, JPG, WebP) منتخب کریں۔");
+    return;
+  }
+  if (file.size > 1500000) {
+    alert("براہ کرم 1.5MB سے کم سائز کا لوگو منتخب کریں تاکہ براؤزر میں آسانی سے محفوظ ہو۔");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    localStorage.setItem(LOGO_KEY, ev.target.result);
+    renderLogos();
+    alert("✅ اسکول لوگو اپڈیٹ ہو گیا ہے۔");
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+}
+
+function removeLogo() {
+  if (!confirm("کیا آپ اسکول لوگو ہٹانا چاہتے ہیں؟")) return;
+  localStorage.removeItem(LOGO_KEY);
+  renderLogos();
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const entered = document.getElementById("passInput").value;
+  if (entered === getPasscode()) {
+    sessionStorage.setItem(AUTH_KEY, "1");
+    document.getElementById("errMsg").innerText = "";
+    document.getElementById("passInput").value = "";
+    showApp();
+  } else {
+    document.getElementById("errMsg").innerText = "❌ غلط پاس کوڈ! دوبارہ کوشش کریں۔";
+  }
+}
+
+function showApp() {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appContent").style.display = "block";
+  renderLogos();
+  render();
+}
+
+function lockApp() {
+  sessionStorage.removeItem(AUTH_KEY);
+  document.getElementById("appContent").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("passInput").value = "";
+  document.getElementById("errMsg").innerText = "";
+  renderLogos();
+}
+
+function changePasscode() {
+  const newPass = prompt("نیا پرائیویٹ پاس کوڈ درج کریں (کم از کم 4 حروف):");
+  if (newPass === null) return;
+  const trimmed = newPass.trim();
+  if (trimmed.length < 4) {
+    alert("براہ کرم کم از کم 4 حروف کا پاس کوڈ رکھیں۔");
+    return;
+  }
+  localStorage.setItem(PASS_KEY, trimmed);
+  alert("✅ نیا پاس کوڈ محفوظ ہو گیا ہے۔");
+}
+
+let portions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [
+  { id: 1, name: "Pen", company: "Dollar", rate: 30, entryQty: 100, soldQty: 25 },
+  { id: 2, name: "Pencil", company: "Goldfish", rate: 25, entryQty: 80, soldQty: 15 },
+  { id: 3, name: "Copy", company: "Genius Stationery", rate: 180, entryQty: 50, soldQty: 10 }
+];
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(portions));
+}
+
+function addPortion() {
+  portions.unshift({
+    id: Date.now(),
+    name: "New Item",
+    company: "Company",
+    rate: 0,
+    entryQty: 0,
+    soldQty: 0
+  });
+  save();
+  render();
+}
+
+function deletePortion(id) {
+  if (!confirm("کیا آپ یہ آئٹم پورشن ختم کرنا چاہتے ہیں؟")) return;
+  portions = portions.filter(p => p.id !== id);
+  save();
+  render();
+}
+
+function updateField(id, field, rawVal) {
+  const p = portions.find(x => x.id === id);
+  if (!p) return;
+
+  if (field === "name" || field === "company") {
+    p[field] = rawVal;
+  } else {
+    let num = parseFloat(rawVal);
+    if (isNaN(num) || num < 0) num = 0;
+    if (field === "entryQty" || field === "soldQty") {
+      num = Math.floor(num);
+    }
+    p[field] = num;
+    if (p.soldQty > p.entryQty) {
+      p.soldQty = p.entryQty;
+    }
+  }
+  save();
+  updateTotalsOnly();
+  refreshPortionCalcs(p);
+}
+
+function refreshPortionCalcs(p) {
+  const el = document.getElementById("portion-" + p.id);
+  if (!el) return;
+  const entryVal = p.rate * p.entryQty;
+  const soldVal = p.rate * p.soldQty;
+  const remQty = Math.max(0, p.entryQty - p.soldQty);
+  const remVal = p.rate * remQty;
+
+  el.querySelector(".p-title").innerText = p.name || "بغیر نام آئٹم";
+  el.querySelector(".p-comp").innerText = p.company || "کمپنی";
+  el.querySelector(".p-entry-val").innerText = entryVal.toLocaleString() + " PKR";
+  el.querySelector(".p-sold-val").innerText = soldVal.toLocaleString() + " PKR";
+  el.querySelector(".p-rem-qty").innerText = remQty;
+  el.querySelector(".p-rem-val").innerText = remVal.toLocaleString() + " PKR";
+
+  const st = el.querySelector(".p-status");
+  st.className = "status p-status " + (remQty <= 5 ? "low" : "ok");
+  st.innerText = remQty <= 5 ? "⚠️ کم اسٹاک: " + remQty : "✅ بقایا: " + remQty;
+}
+
+function updateTotalsOnly() {
+  let gEntryVal = 0, gSoldVal = 0, gRemVal = 0;
+  portions.forEach(p => {
+    const remQty = Math.max(0, p.entryQty - p.soldQty);
+    gEntryVal += p.rate * p.entryQty;
+    gSoldVal += p.rate * p.soldQty;
+    gRemVal += p.rate * remQty;
+  });
+  document.getElementById("gEntryVal").innerText = gEntryVal.toLocaleString() + " PKR";
+  document.getElementById("gSoldVal").innerText = gSoldVal.toLocaleString() + " PKR";
+  document.getElementById("gRemVal").innerText = gRemVal.toLocaleString() + " PKR";
+  document.getElementById("gCount").innerText = portions.length + " آئٹمز";
+}
+
+function render() {
+  const q = (document.getElementById("filterInput").value || "").trim().toLowerCase();
+  const wrap = document.getElementById("portionsWrap");
+  wrap.innerHTML = "";
+
+  const list = portions.filter(p =>
+    (p.name || "").toLowerCase().includes(q) || (p.company || "").toLowerCase().includes(q)
+  );
+
+  list.forEach(p => {
+    const entryVal = p.rate * p.entryQty;
+    const soldVal = p.rate * p.soldQty;
+    const remQty = Math.max(0, p.entryQty - p.soldQty);
+    const remVal = p.rate * remQty;
+
+    const card = document.createElement("div");
+    card.className = "portion";
+    card.id = "portion-" + p.id;
+    card.innerHTML = `
+      <div class="portion-head">
+        <span class="portion-title p-title">${p.name || "بغیر نام آئٹم"}</span>
+        <span class="comp-tag p-comp">${p.company || "کمپنی"}</span>
+      </div>
+
+      <div class="entry-grid">
+        <div class="field">
+          <label>آئٹم کا نام</label>
+          <input type="text" class="card-input" value="${escapeAttr(p.name)}" oninput="updateField(${p.id}, 'name', this.value)">
+        </div>
+        <div class="field">
+          <label>کمپنی کا نام</label>
+          <input type="text" class="card-input" value="${escapeAttr(p.company)}" oninput="updateField(${p.id}, 'company', this.value)">
+        </div>
+        <div class="field">
+          <label>سنگل قیمت (PKR)</label>
+          <input type="number" class="card-input" min="0" value="${p.rate}" oninput="updateField(${p.id}, 'rate', this.value)">
+        </div>
+        <div class="field">
+          <label>انٹری میں ڈالے گئے (تعداد)</label>
+          <input type="number" class="card-input" min="0" value="${p.entryQty}" oninput="updateField(${p.id}, 'entryQty', this.value)">
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label>خرچ / بکنے والے (تعداد)</label>
+          <input type="number" class="card-input" min="0" value="${p.soldQty}" oninput="updateField(${p.id}, 'soldQty', this.value)">
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-line"><span>کل انٹری کی قیمت:</span><b class="blue p-entry-val">${entryVal.toLocaleString()} PKR</b></div>
+        <div class="calc-line"><span>بکنے / خرچ ہونے والوں کی کل قیمت:</span><b class="green p-sold-val">${soldVal.toLocaleString()} PKR</b></div>
+        <div class="calc-line"><span>بقایا تعداد:</span><b class="p-rem-qty">${remQty}</b></div>
+        <div class="calc-line"><span>بقایا مال کی کل قیمت:</span><b class="amber p-rem-val">${remVal.toLocaleString()} PKR</b></div>
+      </div>
+
+      <div class="portion-foot">
+        <span class="status p-status ${remQty <= 5 ? 'low' : 'ok'}">${remQty <= 5 ? '⚠️ کم اسٹاک: ' + remQty : '✅ بقایا: ' + remQty}</span>
+        <button class="red no-print" onclick="deletePortion(${p.id})">حذف کریں</button>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+
+  updateTotalsOnly();
+}
+
+function escapeAttr(str) {
+  return String(str || "").replace(/"/g, "&quot;");
+}
+
+function exportCSV() {
+  const headers = ["Item", "Company", "Single Rate", "Entry Qty", "Total Entry Value", "Sold Qty", "Sold Value", "Remaining Qty", "Remaining Value"];
+  const rows = portions.map(p => {
+    const remQty = Math.max(0, p.entryQty - p.soldQty);
+    return [
+      p.name, p.company, p.rate, p.entryQty,
+      p.rate * p.entryQty, p.soldQty, p.rate * p.soldQty,
+      remQty, p.rate * remQty
+    ];
+  });
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "genius-stationery.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderLogos();
+document.getElementById("filterInput").addEventListener("input", render);
+
+if (sessionStorage.getItem(AUTH_KEY) === "1") {
+  showApp();
+}
+</script>
+</body>
+</html>
